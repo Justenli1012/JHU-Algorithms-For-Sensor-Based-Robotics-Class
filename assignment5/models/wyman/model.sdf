@@ -1,0 +1,40 @@
+<?xml version="1.0" ?>
+<sdf version="1.5">
+    <model name="wyman">
+      <link name="wyman_link">
+        <pose>-81 -109 -6.48 0 0 0</pose>
+        <collision name="wyman_collision">
+          <geometry>
+            <mesh>
+              <uri>model://wyman/meshes/wyman-trimmed.stl</uri>
+              <scale>0.5 0.5 0.5</scale>
+            </mesh>
+          </geometry>
+	  <surface>
+	    <friction>
+	      <ode>
+		<mu>1.0</mu>
+		<mu2>1.0</mu2>
+	      </ode>
+	    </friction>
+	  </surface>
+        </collision>
+        <visual name="wyman">
+          <geometry>
+            <mesh>
+              <uri>model://wyman/meshes/wyman-trimmed.stl</uri>
+              <scale>0.5 0.5 0.5</scale>
+            </mesh>
+          </geometry>
+          <cast_shadows>true</cast_shadows>
+	  <material> <!-- Wheel material -->
+            <ambient>0.5 0.5 0.5 1</ambient>
+            <diffuse>0.5 0.5 0.5 1</diffuse>
+            <specular>0.1 0.1 0.1 0</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+      <static>true</static>
+    </model>
+</sdf>
