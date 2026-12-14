@@ -372,93 +372,142 @@ void Jacobian( double q1, double q2, double q3, double q4, double q5, double q6,
   // TODO
   // Fill the values of the Jacobian matrix J
 
-  //   V   =   J   * q_dot
-  // (6x1) = (6x6) * (6x1)
+  // //   V   =   J   * q_dot
+  // // (6x1) = (6x6) * (6x1)
 
-  // J = i:N --> (dE/dq_i * E_inv)
+  // // J = i:N --> (dE/dq_i * E_inv)
 
-  double E[4][4];
-  double E_inv[4][4];
-  ForwardKinematics(q1, q2, q3, q4, q5, q6, E); //Finds E
-  ForwardKinematicsInverse(q1, q2, q3, q4, q5, q6, E_inv); //Finds E_inv
+  // double E[4][4];
+  // double E_inv[4][4];
+  // ForwardKinematics(q1, q2, q3, q4, q5, q6, E); //Finds E
+  // ForwardKinematicsInverse(q1, q2, q3, q4, q5, q6, E_inv); //Finds E_inv
 
-  //J = [J1 J2 J3 J4 J5 J6]
-  //J1 = [vx vy vz wx wy wz]^T
+  // //J = [J1 J2 J3 J4 J5 J6]
+  // //J1 = [vx vy vz wx wy wz]^T
 
-  //take dE/dq_i for each joint index = 1 to 6, then multiply by E_inv to get the Jacobian columns.
-  //J_1 = dE/dq_1 * E_inv
-  //J_2 = dE/dq_2 * E_inv
-  //...
-  //J_6 = dE/dq_6 * E_inv
+  // //take dE/dq_i for each joint index = 1 to 6, then multiply by E_inv to get the Jacobian columns.
+  // //J_1 = dE/dq_1 * E_inv
+  // //J_2 = dE/dq_2 * E_inv
+  // //...
+  // //J_6 = dE/dq_6 * E_inv
 
-  //After computing for J in terms of q's, we get the final J matrix:
-  //angle combinations
-    double c1 = cos(q1), s1 = sin(q1);
+  // //After computing for J in terms of q's, we get the final J matrix:
+  // //angle combinations
+  //   double c1 = cos(q1), s1 = sin(q1);
 
-    //J1
-    J[0][0] = 0.0;
-    J[1][0] = 0.0;
-    J[2][0] = 0.0;
-    J[3][0] = 0.0;
-    J[4][0] = 0.0;
-    J[5][0] = 1.0;
+  //   //J1
+  //   J[0][0] = 0.0;
+  //   J[1][0] = 0.0;
+  //   J[2][0] = 0.0;
+  //   J[3][0] = 0.0;
+  //   J[4][0] = 0.0;
+  //   J[5][0] = 1.0;
 
-    //J2
-    J[0][1] = -0.163*c1;
-    J[1][1] = -0.163*s1;
-    J[2][1] = 0.0;
-    J[3][1] = -s1;
-    J[4][1] = c1;
-    J[5][1] = 0.0;
+  //   //J2
+  //   J[0][1] = -0.163*c1;
+  //   J[1][1] = -0.163*s1;
+  //   J[2][1] = 0.0;
+  //   J[3][1] = -s1;
+  //   J[4][1] = c1;
+  //   J[5][1] = 0.0;
 
-    //J3
-    J[0][2] = (0.425*sin(q2) - 0.163)*c1;
-    J[1][2] = (0.425*sin(q2) - 0.163)*s1;
-    J[2][2] = 0.425*cos(q2);
-    J[3][2] = -s1;
-    J[4][2] = c1;
-    J[5][2] = 0.0;
+  //   //J3
+  //   J[0][2] = (0.425*sin(q2) - 0.163)*c1;
+  //   J[1][2] = (0.425*sin(q2) - 0.163)*s1;
+  //   J[2][2] = 0.425*cos(q2);
+  //   J[3][2] = -s1;
+  //   J[4][2] = c1;
+  //   J[5][2] = 0.0;
 
-    //J4
-    double coeff4 = 0.425*sin(q2) + 0.392*sin(q2+q3) - 0.163;
-    J[0][3] = coeff4*c1;
-    J[1][3] = coeff4*s1;
-    J[2][3] = 0.425*cos(q2) + 0.392*cos(q2+q3);
-    J[3][3] = -s1;
-    J[4][3] = c1;
-    J[5][3] = 0.0;
+  //   //J4
+  //   double coeff4 = 0.425*sin(q2) + 0.392*sin(q2+q3) - 0.163;
+  //   J[0][3] = coeff4*c1;
+  //   J[1][3] = coeff4*s1;
+  //   J[2][3] = 0.425*cos(q2) + 0.392*cos(q2+q3);
+  //   J[3][3] = -s1;
+  //   J[4][3] = c1;
+  //   J[5][3] = 0.0;
 
-    //J5
-    double coeff5 = 0.425*sin(q2) + 0.392*sin(q2+q3) - 0.100*cos(q2+q3+q4) - 0.163;
-    J[0][4] = coeff5*c1;
-    J[1][4] = coeff5*s1;
-    J[2][4] = 0.425*cos(q2) + 0.392*cos(q2+q3) + 0.100*sin(q2+q3+q4);
-    J[3][4] = -c1*sin(q2+q3+q4);
-    J[4][4] = -s1*sin(q2+q3+q4);
-    J[5][4] = -cos(q2+q3+q4);
+  //   //J5
+  //   double coeff5 = 0.425*sin(q2) + 0.392*sin(q2+q3) - 0.100*cos(q2+q3+q4) - 0.163;
+  //   J[0][4] = coeff5*c1;
+  //   J[1][4] = coeff5*s1;
+  //   J[2][4] = 0.425*cos(q2) + 0.392*cos(q2+q3) + 0.100*sin(q2+q3+q4);
+  //   J[3][4] = -c1*sin(q2+q3+q4);
+  //   J[4][4] = -s1*sin(q2+q3+q4);
+  //   J[5][4] = -cos(q2+q3+q4);
 
-    //J6 = [vx , vy, vz, wx, wy, wz]^T
-    double A = q2 + q3 + q4;
+  //   //J6 = [vx , vy, vz, wx, wy, wz]^T
+  //   double A = q2 + q3 + q4;
 
-    //v = -w x r
-    double wx6 = (-s1*cos(q5)) + (c1*sin(q5)*cos(A));
-    double wy6 = (c1*cos(q5)) + (s1*sin(q5)*cos(A));
-    double wz6 = -sin(q5)*sin(A);
+  //   //v = -w x r
+  //   double wx6 = (-s1*cos(q5)) + (c1*sin(q5)*cos(A));
+  //   double wy6 = (c1*cos(q5)) + (s1*sin(q5)*cos(A));
+  //   double wz6 = -sin(q5)*sin(A);
 
-    double rx6 = (0.425*c1*cos(q2)) + (0.392*c1*cos(q2+q3)) - (0.100*c1*sin(A))- (0.133*s1);
-    double ry6 = (0.425*s1*cos(q2)) + (0.392*s1*cos(q2+q3)) - (0.100*s1*sin(A)) + (0.133*c1);
-    double rz6 = (0.163) - (0.425*sin(q2)) - (0.392*sin(q2+q3)) - (0.100*cos(A));
+  //   double rx6 = (0.425*c1*cos(q2)) + (0.392*c1*cos(q2+q3)) - (0.100*c1*sin(A))- (0.133*s1);
+  //   double ry6 = (0.425*s1*cos(q2)) + (0.392*s1*cos(q2+q3)) - (0.100*s1*sin(A)) + (0.133*c1);
+  //   double rz6 = (0.163) - (0.425*sin(q2)) - (0.392*sin(q2+q3)) - (0.100*cos(A));
 
-    //v = -w x r
-    double vx_6 = wz6*ry6 - wy6*rz6;
-    double vy_6 = wx6*rz6 - wz6*rx6;
-    double vz_6 = wy6*rx6 - wx6*ry6;
+  //   //v = -w x r
+  //   double vx_6 = wz6*ry6 - wy6*rz6;
+  //   double vy_6 = wx6*rz6 - wz6*rx6;
+  //   double vz_6 = wy6*rx6 - wx6*ry6;
 
-    J[0][5] = vx_6;
-    J[1][5] = vy_6;
-    J[2][5] = vz_6;
-    J[3][5] = wx6;
-    J[4][5] = wy6;
-    J[5][5] = wz6;
+  //   J[0][5] = vx_6;
+  //   J[1][5] = vy_6;
+  //   J[2][5] = vz_6;
+  //   J[3][5] = wx6;
+  //   J[4][5] = wy6;
+  //   J[5][5] = wz6;
+
+  
+  //Initialize the robot parametrs, namely the link lengths from rViz
+  double L1 = 0.1625;
+  double L2=0.425;
+  double L3=0.3922;
+  double L4=0.1333;
+  double L5=0.0997;
+  double L6=0.0996;
+  double L7=0.175;
+
+ J[0][0] = 0.0;
+ J[0][1] = -L1*cos(q1);
+ J[0][2] = -cos(q1)*(L1-L2*sin(q2));
+ J[0][3] = cos(q1)*(-L1+L3*sin(q2+q3)+L2*sin(q2));
+ J[0][4] = (L2*sin(-q1+q3+q4))/2.0-(L1*cos(q1+q2+q3+q4))/2.0-(L4*cos(q1+q2+q3+q4))/2.0-(L3*sin(q1+q4))/2.0+(L1*cos(-q1+q2+q3+q4))/2.0-(L4*cos(-q1+q2+q3+q4))/2.0-(L3*sin(q1-q4))/2.0-(L2*sin(q1+q3+q4))/2.0;
+ J[0][5] = -L1*cos(q1)*cos(q5)+L5*sin(q1)*sin(q5)+L2*cos(q1)*cos(q5)*sin(q2)-L3*sin(q1)*sin(q4)*sin(q5)+L3*cos(q1)*cos(q2)*cos(q5)*sin(q3)+L3*cos(q1)*cos(q3)*cos(q5)*sin(q2)-L2*cos(q3)*sin(q1)*sin(q4)*sin(q5)-L2*cos(q4)*sin(q1)*sin(q3)*sin(q5)+L1*cos(q2)*sin(q1)*sin(q3)*sin(q4)*sin(q5)+L1*cos(q3)*sin(q1)*sin(q2)*sin(q4)*sin(q5)+L1*cos(q4)*sin(q1)*sin(q2)*sin(q3)*sin(q5)+L4*cos(q1)*sin(q2)*sin(q3)*sin(q4)*sin(q5)+L5*cos(q1)*cos(q2)*cos(q3)*cos(q4)*cos(q5)-L1*cos(q2)*cos(q3)*cos(q4)*sin(q1)*sin(q5)-L4*cos(q1)*cos(q2)*cos(q3)*sin(q4)*sin(q5)-L4*cos(q1)*cos(q2)*cos(q4)*sin(q3)*sin(q5)-L4*cos(q1)*cos(q3)*cos(q4)*sin(q2)*sin(q5)-L5*cos(q1)*cos(q2)*cos(q5)*sin(q3)*sin(q4)-L5*cos(q1)*cos(q3)*cos(q5)*sin(q2)*sin(q4)-L5*cos(q1)*cos(q4)*cos(q5)*sin(q2)*sin(q3);
+ J[1][0] = 0.0;
+ J[1][1] = -L1*sin(q1);
+ J[1][2] = -sin(q1)*(L1-L2*sin(q2));
+ J[1][3] = sin(q1)*(-L1+L3*sin(q2+q3)+L2*sin(q2));
+ J[1][4] = (L2*cos(-q1+q3+q4))/2.0-(L1*sin(q1+q2+q3+q4))/2.0-(L4*sin(q1+q2+q3+q4))/2.0+(L3*cos(q1+q4))/2.0-(L1*sin(-q1+q2+q3+q4))/2.0+(L4*sin(-q1+q2+q3+q4))/2.0+(L3*cos(q1-q4))/2.0+(L2*cos(q1+q3+q4))/2.0;
+ J[1][5] = -L1*cos(q5)*sin(q1)-L5*cos(q1)*sin(q5)+L2*cos(q5)*sin(q1)*sin(q2)+L3*cos(q1)*sin(q4)*sin(q5)+L3*cos(q2)*cos(q5)*sin(q1)*sin(q3)+L3*cos(q3)*cos(q5)*sin(q1)*sin(q2)+L2*cos(q1)*cos(q3)*sin(q4)*sin(q5)+L2*cos(q1)*cos(q4)*sin(q3)*sin(q5)-L1*cos(q1)*cos(q2)*sin(q3)*sin(q4)*sin(q5)-L1*cos(q1)*cos(q3)*sin(q2)*sin(q4)*sin(q5)-L1*cos(q1)*cos(q4)*sin(q2)*sin(q3)*sin(q5)-L4*cos(q2)*cos(q3)*sin(q1)*sin(q4)*sin(q5)-L4*cos(q2)*cos(q4)*sin(q1)*sin(q3)*sin(q5)-L4*cos(q3)*cos(q4)*sin(q1)*sin(q2)*sin(q5)-L5*cos(q2)*cos(q5)*sin(q1)*sin(q3)*sin(q4)-L5*cos(q3)*cos(q5)*sin(q1)*sin(q2)*sin(q4)-L5*cos(q4)*cos(q5)*sin(q1)*sin(q2)*sin(q3)+L4*sin(q1)*sin(q2)*sin(q3)*sin(q4)*sin(q5)+L1*cos(q1)*cos(q2)*cos(q3)*cos(q4)*sin(q5)+L5*cos(q2)*cos(q3)*cos(q4)*cos(q5)*sin(q1);
+ J[2][0] = 0.0;
+ J[2][1] = 0.0;
+ J[2][2] = L2*cos(q2);
+ J[2][3] = L3*cos(q2+q3)+L2*cos(q2);
+ J[2][4] = L4*sin(q2+q3+q4);
+ J[2][5] = (L3*cos(q2+q3-q5))/2.0-(L4*sin(q2+q3+q4+q5))/2.0-(L5*sin(q2+q3+q4+q5))/2.0+(L2*cos(q2+q5))/2.0+(L4*sin(q2+q3+q4-q5))/2.0-(L5*sin(q2+q3+q4-q5))/2.0+(L2*cos(q2-q5))/2.0+(L3*cos(q2+q3+q5))/2.0;
+ J[3][0] = 0.0;
+ J[3][1] = -sin(q1);
+ J[3][2] = -sin(q1);
+ J[3][3] = -sin(q1);
+ J[3][4] = -sin(q2+q3+q4)*cos(q1);
+ J[3][5] = -cos(q5)*sin(q1)+cos(q2+q3+q4)*cos(q1)*sin(q5);
+ J[4][0] = 0.0;
+ J[4][1] = cos(q1);
+ J[4][2] = cos(q1);
+ J[4][3] = cos(q1);
+ J[4][4] = -sin(q2+q3+q4)*sin(q1);
+ J[4][5] = cos(q1)*cos(q5)+cos(q2+q3+q4)*sin(q1)*sin(q5);
+ J[5][0] = 1.0;
+ J[5][1] = 0.0;
+ J[5][2] = 0.0;
+ J[5][3] = 0.0;
+ J[5][4] = (cos(q1)*sin(q5)-cos(q2+q3+q4)*cos(q5)*sin(q1))*(cos(q5)*sin(q1)-cos(q2+q3+q4)*cos(q1)*sin(q5))-cos(q6)*(cos(q1)*cos(q5)+cos(q2+q3+q4)*sin(q1)*sin(q5))*(-sin(q2+q3+q4)*cos(q1)*sin(q6)+cos(q6)*sin(q1)*sin(q5)+cos(q2+q3+q4)*cos(q1)*cos(q5)*cos(q6))-sin(q6)*(cos(q1)*cos(q5)+cos(q2+q3+q4)*sin(q1)*sin(q5))*(sin(q1)*sin(q5)*sin(q6)+sin(q2+q3+q4)*cos(q1)*cos(q6)+cos(q2+q3+q4)*cos(q1)*cos(q5)*sin(q6));
+ J[5][5] = -sin(q2+q3+q4)*sin(q5);
+  
+   
 
 }
